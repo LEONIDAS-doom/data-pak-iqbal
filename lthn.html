@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Murid</title>
+</head>
+
+<body>
+
+<h3>Input Data Siswa</h3>
+
+<button onclick="ubah()">Upgrade</button>
+<button onclick="hapus()">Delete</button>
+
+<hr>
+
+<h3>Daftar Siswa</h3>
+<h3 id="output"></h3>
+
+<script>
+data = [
+ nama = prompt("Masukkan nama anda"),
+ jurusan = prompt("Masukkan jurusan anda"),
+ nilai = Number(prompt("Masukkan nilai anda")),
+
+ hasil = document.getElementById("output"),
+];
+function tampilkan(){
+
+hasil.innerHTML =
+"Nama: " + nama + "<br>" +
+"Jurusan: " + jurusan + "<br>" +
+"Nilai: " + nilai + "<br>";
+
+if(nilai >= 75){
+hasil.innerHTML += "Status: Lulus<br>";
+}else{
+hasil.innerHTML += "Status: Tidak Lulus<br>";
+}
+
+if(nilai >= 90){
+hasil.innerHTML += "Grade: A";
+}else if(nilai >= 80){
+hasil.innerHTML += "Grade: B";
+}else if(nilai >= 70){
+hasil.innerHTML += "Grade: C";
+}else{
+hasil.innerHTML += "Grade: D";
+}
+
+}
+
+tampilkan();
+
+function ubah(){
+
+data = prompt("pilih data yang ingin diubah: \n1. nama\n2. jurusan\n3. nilai");
+switch(data){
+case "1":nama = prompt("Masukkan nama baru");
+break;
+case "2":jurusan = prompt("Masukkan jurusan baru");
+break;
+case "3":nilai = Number(prompt("Masukkan nilai baru"));
+break;
+};
+
+tampilkan();
+
+}
+
+function hapus(){
+
+hasil.innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
